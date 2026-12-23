@@ -1,3 +1,9 @@
+### 0.2.34
+
+Added Sludge Girl, Mandragora, Centaur and Satyress.
+
+Now Witch can perform melee attack when holding a melee weapon.
+
 ### 0.2.33.2
 
 Fixed Valkyrie causing crash on starting the friending process.

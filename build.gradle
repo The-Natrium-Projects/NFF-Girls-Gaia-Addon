@@ -166,6 +166,18 @@ repositories {
     	name = "ModMaven"
    		url = "https://modmaven.dev"
   	}
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        // forRepositories(fg.repository) // Uncomment when using ForgeGradle
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 dependencies {
@@ -219,6 +231,7 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
+    //implementation "maven.modrinth:kESMTJSz:EQ28YAPK"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
