@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.sodiumzh.nff.girls.entity.INFFGirlsTamed;
 import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsFollowOwnerGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
+import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaFiveBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsFourBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsThreeBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.sound.NFFGirlsSoundPresets;
@@ -69,12 +70,12 @@ public class GaiaSprigganEntity extends Spriggan implements INFFGirlsTamed {
 
     @Override
     public NFFTamedMobInventory createAdditionalInventory() {
-        return new NFFTamedMobInventory(4, this);
+        return new NFFTamedMobInventory(5, this);
     }
 
     @Override
     public NFFTamedInventoryMenu makeMenu(int containerId, Inventory playerInventory, Container container) {
-        return new NFFGirlsFourBaublesInventoryMenu(containerId, playerInventory, container, this);
+        return new NFFGirlsGaiaFiveBaublesInventoryMenu(containerId, playerInventory, container, this);
     }
 
     /* Save and Load */

@@ -8,10 +8,14 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.sodiumzh.nff.girls.gaia.NFFGirlsGaia;
 import net.sodiumzh.nff.girls.gaia.client.gui.NFFGirlsGaiaBowShootingGUI;
+import net.sodiumzh.nff.girls.gaia.client.gui.NFFGirlsGaiaFiveBaublesGUI;
+import net.sodiumzh.nff.girls.gaia.client.gui.NFFGirlsGaiaHandItemsThreeBaublesGUI;
 import net.sodiumzh.nff.girls.gaia.client.renderer.NFFGirlsGaiaSirenRenderer;
 import net.sodiumzh.nff.girls.gaia.client.renderer.NFFGirlsGaiaSuccubusRenderer;
 import net.sodiumzh.nff.girls.gaia.client.renderer.NFFGirlsGaiaWerecatRenderer;
 import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaBowShootingInventoryMenu;
+import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaFiveBaublesInventoryMenu;
+import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaHandItemsThreeBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaEntityAttributes;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaEntityTypes;
 import net.sodiumzh.nff.services.event.client.RegisterGUIScreenEvent;
@@ -52,6 +56,8 @@ public class NFFGirlsGaiaClientSetupEventHandlers
     @SubscribeEvent
     public static void registerGuiScreen(RegisterGUIScreenEvent event) {
         event.registerDefault(NFFGirlsGaiaBowShootingInventoryMenu.class, NFFGirlsGaiaBowShootingGUI::new);
+        event.registerDefault(NFFGirlsGaiaFiveBaublesInventoryMenu.class, NFFGirlsGaiaFiveBaublesGUI::new);
+        event.registerDefault(NFFGirlsGaiaHandItemsThreeBaublesInventoryMenu.class, NFFGirlsGaiaHandItemsThreeBaublesGUI::new);
     }
 
 }

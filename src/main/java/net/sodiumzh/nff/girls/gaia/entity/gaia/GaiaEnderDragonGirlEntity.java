@@ -26,8 +26,10 @@ import net.minecraft.world.level.Level;
 import net.sodiumzh.nff.girls.entity.INFFGirlsTamed;
 import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsFollowOwnerGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
+import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaFiveBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsFourBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsHandItemsTwoBaublesInventoryMenu;
+import net.sodiumzh.nff.girls.inventory.NFFGirlsSixBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsThreeBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.sound.NFFGirlsSoundPresets;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFWaterAvoidingRandomStrollGoal;
@@ -71,13 +73,13 @@ public class GaiaEnderDragonGirlEntity extends EnderDragonGirl implements INFFGi
 
     @Override
     public NFFTamedMobInventory createAdditionalInventory() {
-        return new NFFTamedMobInventory(4);
+        return new NFFTamedMobInventory(5);
     }
 
     @Nullable
     @Override
     public NFFTamedInventoryMenu makeMenu(int i, Inventory inventory, Container container) {
-        return new NFFGirlsFourBaublesInventoryMenu(i, inventory, container, this);
+        return new NFFGirlsGaiaFiveBaublesInventoryMenu(i, inventory, container, this);
     }
 
     @Override

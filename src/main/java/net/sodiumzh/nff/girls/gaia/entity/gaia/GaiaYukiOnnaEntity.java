@@ -26,6 +26,7 @@ import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsRangedAttackGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
 import net.sodiumzh.nff.girls.gaia.NFFGirlsGaia;
 import net.sodiumzh.nff.girls.gaia.entity.IBlocksGaiaDynamicGoals;
+import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaHandItemsThreeBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaProjectileProviders;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaTags;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsHandItemsTwoBaublesInventoryMenu;
@@ -107,13 +108,13 @@ public class GaiaYukiOnnaEntity extends YukiOnna implements INFFGirlsTamed, Rang
 
     @Override
     public NFFTamedMobInventory createAdditionalInventory() {
-        return new NFFTamedMobInventoryWithHandItems(4);
+        return new NFFTamedMobInventoryWithHandItems(5);
     }
 
     @Nullable
     @Override
     public NFFTamedInventoryMenu makeMenu(int i, Inventory inventory, Container container) {
-        return new NFFGirlsHandItemsTwoBaublesInventoryMenu(i, inventory, container, this);
+        return new NFFGirlsGaiaHandItemsThreeBaublesInventoryMenu(i, inventory, container, this);
     }
 
     @Override

@@ -19,6 +19,7 @@ import net.minecraftforge.fml.LogicalSide;
 import net.sodiumzh.nff.girls.entity.INFFGirlsTamed;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaAiGoalGroups;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsFourBaublesInventoryMenu;
+import net.sodiumzh.nff.girls.inventory.NFFGirlsSixBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.registry.NFFGirlsItems;
 import net.sodiumzh.nff.services.entity.ai.NFFTamedMobAIState;
 import net.sodiumzh.nff.services.inventory.NFFTamedInventoryMenu;
@@ -38,12 +39,12 @@ public class GaiaMandragoraEntity extends Mandragora implements INFFGirlsTamed {
 
     @Override
     public @Nullable NFFTamedMobInventory createAdditionalInventory() {
-        return new NFFTamedMobInventory(4, this);
+        return new NFFTamedMobInventory(6, this);
     }
 
     @Override
     public @Nullable NFFTamedInventoryMenu makeMenu(int i, Inventory inventory, Container container) {
-        return new NFFGirlsFourBaublesInventoryMenu(i, inventory, container, this);
+        return new NFFGirlsSixBaublesInventoryMenu(i, inventory, container, this);
     }
 
     @Override

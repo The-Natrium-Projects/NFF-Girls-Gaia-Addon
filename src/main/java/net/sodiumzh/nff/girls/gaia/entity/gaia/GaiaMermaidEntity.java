@@ -14,6 +14,7 @@ import net.minecraft.world.level.Level;
 import net.sodiumzh.nff.girls.entity.INFFGirlsTamed;
 import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
 import net.sodiumzh.nff.girls.gaia.entity.ai.NFFGirlsGaiaAmphibiousMoveControl;
+import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaHandItemsThreeBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsHandItemsTwoBaublesInventoryMenu;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFAmphibiousGoals;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFMeleeAttackGoal;
@@ -55,13 +56,13 @@ public class GaiaMermaidEntity extends Mermaid implements INFFGirlsTamed, INFFTa
 
     @Override
     public NFFTamedMobInventory createAdditionalInventory() {
-        return new NFFTamedMobInventoryWithHandItems(4);
+        return new NFFTamedMobInventoryWithHandItems(5);
     }
 
     @Nullable
     @Override
     public NFFTamedInventoryMenu makeMenu(int i, Inventory inventory, Container container) {
-        return new NFFGirlsHandItemsTwoBaublesInventoryMenu(i, inventory, container, this);
+        return new NFFGirlsGaiaHandItemsThreeBaublesInventoryMenu(i, inventory, container, this);
     }
 
     @Override
