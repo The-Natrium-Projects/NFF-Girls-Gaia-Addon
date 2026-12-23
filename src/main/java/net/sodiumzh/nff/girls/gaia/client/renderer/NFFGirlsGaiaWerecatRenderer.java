@@ -6,9 +6,9 @@ import gaia.entity.Werecat;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.sodiumzh.nff.girls.gaia.NFFGirlsGaia;
-import net.sodiumzh.nff.girls.gaia.entity.IHasRareVariant;
-import net.sodiumzh.nff.girls.gaia.entity.gaia.GaiaSuccubusEntity;
 import net.sodiumzh.nff.girls.gaia.entity.gaia.GaiaWerecatEntity;
+
+import java.util.Locale;
 
 public class NFFGirlsGaiaWerecatRenderer extends WerecatRenderer {
 
@@ -20,10 +20,14 @@ public class NFFGirlsGaiaWerecatRenderer extends WerecatRenderer {
     }
 
     public ResourceLocation getTextureLocation(Werecat mob) {
-        if (mob instanceof GaiaWerecatEntity tamed && tamed.isRareVariant()) {
-            switch (tamed.getRareVariant().map(IHasRareVariant.RareVariant::name).orElse("")) {
-                case "rana" -> { return MYGO_TEXTURE_LOCATION ;}
-            }
+        if (mob instanceof GaiaWerecatEntity tamed
+            && mob.hasCustomName()
+            && (mob.getCustomName().getString().toLowerCase(Locale.ENGLISH).equals("rana")
+            || mob.getCustomName().getString().toLowerCase(Locale.ENGLISH).equals("raana")
+            || mob.getCustomName().getString().toLowerCase(Locale.ENGLISH).equals("ra-na")
+        ))
+        {
+            return MYGO_TEXTURE_LOCATION;
         }
         return super.getTextureLocation(mob);
     }

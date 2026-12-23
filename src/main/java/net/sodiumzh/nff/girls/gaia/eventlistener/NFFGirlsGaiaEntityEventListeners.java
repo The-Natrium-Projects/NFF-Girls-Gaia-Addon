@@ -31,7 +31,6 @@ import net.sodiumzh.nff.girls.entity.INFFGirlsTamed;
 import net.sodiumzh.nff.girls.entity.tamingprocess.hmag.HmagBansheeTamingProcess;
 import net.sodiumzh.nff.girls.gaia.NFFGirlsGaia;
 import net.sodiumzh.nff.girls.gaia.entity.IBlocksGaiaDynamicGoals;
-import net.sodiumzh.nff.girls.gaia.entity.IHasRareVariant;
 import net.sodiumzh.nff.girls.gaia.entity.NFFGirlsGaiaEntityUtils;
 import net.sodiumzh.nff.girls.gaia.entity.gaia.GaiaArachneEntity;
 import net.sodiumzh.nff.girls.gaia.entity.gaia.GaiaMummyEntity;
@@ -84,15 +83,7 @@ public class NFFGirlsGaiaEntityEventListeners
                 boolean isMale = NFUReflectionStatics.invokeMethod(genderGetter, event.mobBefore).castTo(Boolean.class);
                 NFUReflectionStatics.invokeMethod(genderSetter, event.mobBefriended, isMale);
             }
-            // Handle rare variant
-			if (after instanceof IHasRareVariant hasRV) {
-				int vid = hasRV.pickRareVariant();
-				IHasRareVariant.RareVariant v = hasRV.rareVariantByID(vid);
-				if (v != null) {
-					hasRV.setRareVariantID(vid);
-					after.setCustomName(v.displayName());
-				}
-			}
+
 			INFFGirlsTamed.get(after).ifPresent(tamed -> {
 				after.getCapability(CapabilityHandler.CAPABILITY_FRIENDED).ifPresent((cap) -> {
 					cap.setFriendly(true);
@@ -227,30 +218,7 @@ public class NFFGirlsGaiaEntityEventListeners
 				event.setCancellationResult(InteractionResult.PASS);
 			});
 		}
-		// Allow removing mygo variant
-		if (event.getItemStack().is(NFFGirlsGaiaItems.EVIL_GRINDSTONE.get())
-			&& event.getTarget() instanceof Mob mob
-			&& event.getTarget() instanceof IHasRareVariant v
-			&& event.getEntity().isShiftKeyDown())
-		{
-			boolean done = false;
-			int varId = v.getRareVariantID();
-			@Nullable IHasRareVariant.RareVariant rv = v.getRareVariant().orElse(null);
-			if (rv != null) {
-				v.setRareVariantID(-1);
-				done = true;
-			}
-			if (mob.getCustomName() != null
-				&& rv != null
-				&& mob.getCustomName().getString().equals(rv.displayName().getString())) {
-				mob.setCustomName(null);
-				done = true;
-			}
-			if (done) {
-				event.setCanceled(true);
-				event.setCancellationResult(InteractionResult.sidedSuccess(event.getEntity().level().isClientSide));
-			}
-		}
+
 	}
 
 	@SubscribeEvent

@@ -31,8 +31,6 @@ import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsFollowOwnerGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsRangedAttackGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
 import net.sodiumzh.nff.girls.gaia.entity.IBlocksGaiaDynamicGoals;
-import net.sodiumzh.nff.girls.gaia.entity.IHasRareVariant;
-import net.sodiumzh.nff.girls.gaia.entity.ai.PotionThrowerGoals;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaEffects;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaProjectileProviders;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaTags;

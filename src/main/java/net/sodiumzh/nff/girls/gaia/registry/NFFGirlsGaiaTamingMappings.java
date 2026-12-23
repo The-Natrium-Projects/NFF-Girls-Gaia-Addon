@@ -113,5 +113,15 @@ public class NFFGirlsGaiaTamingMappings
             new ResourceLocation(NFFGirlsGaia.MOD_ID, "gaia_satyress"),
             NFFGirlsGaiaTamingProcesses.GAIA_CENTAUR
         );
+		event.register(
+			new ResourceLocation(GrimoireOfGaia.MOD_ID, "oni"),
+			new ResourceLocation(NFFGirlsGaia.MOD_ID, "gaia_oni"),
+			NFFGirlsGaiaTamingProcesses.GAIA_ONI
+		);
+		event.register(
+			new ResourceLocation(GrimoireOfGaia.MOD_ID, "minotaurus"),
+			new ResourceLocation(NFFGirlsGaia.MOD_ID, "gaia_minotaurus"),
+			NFFGirlsGaiaTamingProcesses.GAIA_MINOTAURUS
+		);
 	}
 }

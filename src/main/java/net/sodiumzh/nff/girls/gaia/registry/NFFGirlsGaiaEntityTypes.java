@@ -28,7 +28,7 @@ public class NFFGirlsGaiaEntityTypes extends NFFGirlsEntityTypes
 
 	public static final RegistryObject<EntityType<GaiaDryadEntity>> GAIA_DRYAD =
 			registerBM("gaia_dryad", GaiaDryadEntity::new);
-	
+
 	public static final RegistryObject<EntityType<GaiaSprigganEntity>> GAIA_SPRIGGAN =
 			registerBM("gaia_spriggan", GaiaSprigganEntity::new, builder -> builder
 			.sized(0.6F, 1.6F));
@@ -96,6 +96,12 @@ public class NFFGirlsGaiaEntityTypes extends NFFGirlsEntityTypes
 
     public static final RegistryObject<EntityType<GaiaSatyressEntity>> GAIA_SATYRESS =
         registerBM("gaia_satyress", GaiaSatyressEntity::new);
+
+	public static final RegistryObject<EntityType<GaiaOniEntity>> GAIA_ONI =
+		registerBM("gaia_oni", GaiaOniEntity::new);
+
+	public static final RegistryObject<EntityType<GaiaMinotaurusEntity>> GAIA_MINOTAURUS =
+		registerBM("gaia_minotaurus", GaiaMinotaurusEntity::new);
 
     // Technical entities
 

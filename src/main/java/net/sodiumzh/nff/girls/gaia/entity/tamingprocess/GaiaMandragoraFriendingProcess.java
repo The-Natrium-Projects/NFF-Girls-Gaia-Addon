@@ -70,8 +70,9 @@ public class GaiaMandragoraFriendingProcess extends NFFTamingProcess {
         NFFTamableComponent.getOptional(mob).ifPresent(c -> {
             @Nullable Player ongoing = this.getOngoingPlayer(mob);
             c.setAlwaysHostileTo(this.getOngoingPlayer(mob));
-            if (ongoing != null) {
+            if (ongoing != null && ongoing.distanceToSqr(mob) <= 144d) {
                 // Add additional debuffs
+                ongoing.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100));
                 ongoing.addEffect(new MobEffectInstance(MobEffects.POISON, 40));
                 ongoing.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40));
                 ongoing.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 40));
@@ -186,6 +187,8 @@ public class GaiaMandragoraFriendingProcess extends NFFTamingProcess {
                             p.setOngoingPlayer(mob, closest);
                             p.setStartingPoint(mob, mob.position());
                             p.setStartingDimension(mob, mob.level().dimension().location());
+                            closest.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100));
+                            mob.setTarget(closest);
                         });
                 }
             }

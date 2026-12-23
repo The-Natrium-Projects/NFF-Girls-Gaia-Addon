@@ -2,8 +2,6 @@ package net.sodiumzh.nff.girls.gaia.entity.gaia;
 
 import gaia.entity.Werecat;
 import gaia.entity.goal.MobAttackGoal;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -20,8 +18,6 @@ import net.sodiumzh.nff.girls.entity.INFFGirlsTamed;
 import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsFollowOwnerGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
 import net.sodiumzh.nff.girls.gaia.entity.IBlocksGaiaDynamicGoals;
-import net.sodiumzh.nff.girls.gaia.entity.IHasRareVariant;
-import net.sodiumzh.nff.girls.inventory.NFFGirlsFourBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsHandItemsTwoBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.sound.NFFGirlsSoundPresets;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFLeapAtOwnerGoal;
@@ -39,7 +35,7 @@ import javax.annotation.Nonnull;
 import java.util.Arrays;
 import java.util.List;
 
-public class GaiaWerecatEntity extends Werecat implements INFFGirlsTamed, IBlocksGaiaDynamicGoals, IHasRareVariant {
+public class GaiaWerecatEntity extends Werecat implements INFFGirlsTamed, IBlocksGaiaDynamicGoals {
 
     private static final EntityDataAccessor<Integer> RARE_VARIANT =
         SynchedEntityData.defineId(GaiaWerecatEntity.class, EntityDataSerializers.INT);
@@ -104,41 +100,6 @@ public class GaiaWerecatEntity extends Werecat implements INFFGirlsTamed, IBlock
     @Override
     public List<Class<? extends Goal>> getGoalsToRemove() {
         return List.of(LeapAtTargetGoal.class, MobAttackGoal.class, AvoidEntityGoal.class);
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundTag nbt) {
-        super.addAdditionalSaveData(nbt);
-        nbt.putInt("rareVariant", this.getRareVariantID());
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag nbt) {
-        super.readAdditionalSaveData(nbt);
-        if (nbt.contains("rareVariant", Tag.TAG_ANY_NUMERIC))
-            this.setRareVariantID(nbt.getInt("rareVariant"));
-        // Port legacy MyGO data
-        else if (nbt.contains("myGO", Tag.TAG_ANY_NUMERIC) && nbt.getBoolean("myGO"))
-            this.setRareVariantID(0);
-    }
-
-    private static final RareVariant VARIANT_RANA =
-        new RareVariant("rana", 0.05d, "entity.nffgirlsgaia.mygo.rana");
-    private static final List<RareVariant> RARE_VARIANTS = List.of(VARIANT_RANA);
-
-    @Override
-    public int getRareVariantID() {
-        return this.entityData.get(RARE_VARIANT);
-    }
-
-    @Override
-    public void setRareVariantID(int id) {
-        this.entityData.set(RARE_VARIANT, id);
-    }
-
-    @Override
-    public @Nullable RareVariant rareVariantByID(int id) {
-        return id >= 0 && id < RARE_VARIANTS.size() ? RARE_VARIANTS.get(id) : null;
     }
 
 }

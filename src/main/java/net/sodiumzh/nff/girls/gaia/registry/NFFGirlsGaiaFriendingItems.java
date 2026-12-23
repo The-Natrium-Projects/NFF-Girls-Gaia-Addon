@@ -37,4 +37,9 @@ public class NFFGirlsGaiaFriendingItems {
             COLLECTION.register("humanoid_a", () -> MobApplicableItemTable.builder()
                     .readData(new ResourceLocation(NFFGirlsGaia.MOD_ID, "friending/humanoid_a.json"), NFFGirlsDataReaders::readMobApplicableItemTable)
                     .build());
+
+    public static NFURegistry.Accessor<MobApplicableItemTable> MUSHROOM =
+        COLLECTION.register("mushroom", () -> MobApplicableItemTable.builder()
+            .readData(new ResourceLocation(NFFGirlsGaia.MOD_ID, "friending/mushroom.json"), NFFGirlsDataReaders::readMobApplicableItemTable)
+            .build());
 }

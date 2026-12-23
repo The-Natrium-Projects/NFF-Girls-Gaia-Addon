@@ -11,9 +11,9 @@ public class GaiaCentaurFriendingProcess extends TamingProcessItemGivingProgress
 
     @Override
     public boolean additionalConditions(Player player, Mob mob) {
-        return mob.hasEffect(MobEffects.DIG_SPEED)
-            || (mob.hasEffect(MobEffects.MOVEMENT_SPEED)
-            && mob.getEffect(MobEffects.MOVEMENT_SPEED).getAmplifier() >= 2);
+        return player.hasEffect(MobEffects.DIG_SPEED)
+            || (player.hasEffect(MobEffects.MOVEMENT_SPEED)
+            && player.getEffect(MobEffects.MOVEMENT_SPEED).getAmplifier() >= 2);
     }
 
     @Override

@@ -23,10 +23,14 @@
   "entity.nffgirlsgaia.gaia_ant_worker": "工兵蚁",
   "entity.nffgirlsgaia.gaia_arachne": "阿拉克涅",
   "entity.nffgirlsgaia.gaia_siren": "塞壬",
+  "entity.nffgirlsgaia.gaia_sludge_girl": "污泥女孩",
+  "entity.nffgirlsgaia.gaia_mandragora": "曼陀罗草",
+  "entity.nffgirlsgaia.gaia_centaur": "半人马",
+  "entity.nffgirlsgaia.gaia_satyress": "半羊人",
 
-  "entity.nffgirlsgaia.effect_zone.nffgirlsgaia:yuki_onna_snow_zone_inner": "暴风雪区域",
-  "entity.nffgirlsgaia.effect_zone.nffgirlsgaia:yuki_onna_snow_zone_outer": "暴风雪区域",
-  "entity.nffgirlsgaia.effect_zone.nffgirlsgaia:valkyrie_common_projectile": "魔法弹",
+  "entity.nffgirlsgaia.effect_zone.yuki_onna_snow_zone_inner": "暴风雪区域",
+  "entity.nffgirlsgaia.effect_zone.yuki_onna_snow_zone_outer": "暴风雪区域",
+  "entity.nffgirlsgaia.effect_zone.valkyrie_common_projectile": "魔法弹",
 
   "desc.nffgirlsgaia.evil_grindstone": "与一些战利品合成将其转化为邪恶水晶碎片。可重复使用。",
   "desc.nffgirlsgaia.reduces_atk": "攻击伤害 -%1$d",
@@ -40,7 +44,7 @@
   "dict.nffgirlsgaia.desc.friending.arachne": "要与阿拉克涅变得友好，你需要将自己粘在蜘蛛网上的同时给予其物品。友好化后，阿拉克涅能够让你在蜘蛛网中来去自如。",
 
   "dict.nffgirlsgaia.desc.friending.banshee": "女鬼是一种无实体的妖灵，能够轻易穿过固体方块。她们会在晚上飞行在高原的天空中，但在太阳下面会很快消失。$(br2)友好化女鬼的方法与HMaG的报丧女妖相同。首先需要在周围放上至少8个凋零玫瑰，而且自己也需要带有凋零效果，随后可以给予物品。给予的物品种类可以在JEI选项卡中查询。",
-  "dict.nffgirlsgaia.desc.friending.banshee_1": "在友好化后，女鬼仍然会在阳光下消失，但这可以通过装备一个抵抗护符或灵魂护符来避免。",
+  "dict.nffgirlsgaia.desc.friending.banshee_1": "在友好化后，女鬼仍然会在阳光下消失，但这可以通过装备一个带有环境伤害保护效果的饰品来避免。",
 
   "dict.nffgirlsgaia.desc.friending.bee": "友好化杀人蜂的方法与HMaG蜜蜂娘相同。在友好化全过程中，周围9x9x9的空间中必须保持有至少8个蜂蜜块。一旦蜂蜜块数量不足，进度将会快速下降，同时产生大量烟雾粒子。如果玩家被杀人蜂击中并造成伤害，则会有60秒冷却，期间无法赠予礼物，但不会打断友好化过程。给予的物品种类可以在JEI选项卡中查询。$(br2)杀人蜂友好化成功后，可以定制主副手物品，并有两个饰品栏。",
 
@@ -76,7 +80,8 @@
 
   "dict.nffgirlsgaia.desc.friending.witch": "要使魔女变得友好，你需要首先同时付与其5个不同的正面效果且不能造成伤害，随后给予物品。",
   "dict.nffgirlsgaia.desc.friending.witch_1": "在友好化后，魔女既可以在地面行走，也可骑扫帚飞行（当副手持有扫帚时）。战斗中，魔女会投掷喷溅药水攻击敌人和支援友方。药水效果的强度取决于其属性值，攻击力影响治疗/伤害量及效果持续时间，而毒附加属性（一些饰品提供）影响效果等级。另外，当你处于溺水、着火状态或者在黑暗中时，魔女也会投掷药水帮你脱困。",
-  "dict.nffgirlsgaia.desc.friending.witch_2": "",
+  "dict.nffgirlsgaia.desc.friending.witch_2": "你也可以给魔女装备一个近战武器使其近战，能更容易地获得经验。不过请注意当武器攻击力过高时，魔女会受到虚弱和缓慢效果影响。",
+  "dict.nffgirlsgaia.desc.friending.witch_3": "",
 
   "dict.nffgirlsgaia.desc.friending.yuki_onna": "要与雪女变得友好，你需要在承受恐怖暴风雪的同时给予物品。雪女身边环绕的暴风雪能使其中的任何生物受到高等级的缓慢效果，并持续受到伤害，而且可以严重阻挡你的视野。所以，在踏入暴风雪之前，要做好万全的准备。",
   "dict.nffgirlsgaia.desc.friending.yuki_onna_1": "在友好化后，如果装备扇子，雪女将能够施放强力的暴风雪魔法攻击。",
@@ -84,8 +89,11 @@
   "dict.nffgirlsgaia.desc.friending.sludge_girl": "使污泥女孩友好的方法和HMaG史莱姆娘类似，但颜色固定为(R127, G255, B127). 你也可以给与13-25个魔法粘液球代替。",
 
   "dict.nffgirlsgaia.desc.friending.mandragora": "要使曼陀罗草变得友好，你需要在承受负面效果的同时将其拉远。用锄攻击可将其挖出，在这之后你将体验到曼陀罗草尖叫的真正威力，获得固定的黑暗I、中毒I和缓慢I效果，同时还有反胃。你需要将其从挖出来的位置拉到100格以外。",
-  "dict.nffgirlsgaia.desc.friending.mandragora_1": "在这个过程中，你必须一直带有反胃效果。注意，你需要距离曼陀罗草2格以内才会被付与反胃。另外，绝不能将其推到矿车上、船上或推进另一个维度。",
-  "dict.nffgirlsgaia.desc.friending.mandragora_2": "在友好之后，曼陀罗草不会再给你负面效果。战斗中，曼陀罗草可以付与周围敌对生物负面效果；当等级提升后，负面效果将变得更强。",
+  "dict.nffgirlsgaia.desc.friending.mandragora_1": "在这个过程中，你必须一直带有反胃效果。另外，绝不能将其推到矿车上、船上或推进另一个维度。",
+  "dict.nffgirlsgaia.desc.friending.mandragora_2": "在友好之后，曼陀罗草不会再给你负面效果。战斗中，曼陀罗草可以付与周围敌对生物负面效果；当等级提升后，负面效果将变得更强。你仍然可以用骨粉使其长大，但需要在曼陀罗草处于待机状态，玩家主手持有骨粉、副手持有指挥杖且按住shift键。",
+
+  "dict.nffgirlsgaia.desc.friending.centaur": "要使半人马变得友好，你需要拥有任意等级的急迫效果，随后给与物品。",
+  "dict.nffgirlsgaia.desc.friending.satyress": "要使半羊人变得友好，你需要拥有任意等级的急迫效果，随后给与物品。",
 
   "dict.nffgirlsgaia.desc.effect.ant_pheromone": "由友好化的工兵蚁付与。蚂蚁类生物会拥有此效果的玩家/生物中立。(实体标签： \"nffgirlsgaia:ant_pheromone_affected\")",
   "dict.nffgirlsgaia.desc.effect.cobweb_affinity": "由友好化的阿拉克涅付与。拥有此效果时不会被蛛网粘住。"

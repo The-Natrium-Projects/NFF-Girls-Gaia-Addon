@@ -178,7 +178,7 @@ public class GaiaWitchEntity extends Witch implements INFFGirlsTamed, IPotionThr
      * If the mob is melee, return its weapon atk; otherwise return empty.
      */
     private Optional<Double> getMeleeWeaponAtk() {
-        if (!(this.getMainHandItem().getItem() instanceof TieredItem ti)) return Optional.of(0d);
+        if (!(this.getMainHandItem().getItem() instanceof TieredItem ti)) return Optional.empty();
         double baseAtk = this.getAttributeBaseValue(Attributes.ATTACK_DAMAGE);
         double weaponAtk = ti.getAttributeModifiers(EquipmentSlot.MAINHAND, this.getMainHandItem())
             .get(Attributes.ATTACK_DAMAGE).stream().filter(Objects::nonNull)

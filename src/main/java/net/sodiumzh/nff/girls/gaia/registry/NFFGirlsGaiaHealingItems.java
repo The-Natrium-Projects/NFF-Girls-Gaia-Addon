@@ -1,5 +1,4 @@
 package net.sodiumzh.nff.girls.gaia.registry;
-
 import net.minecraft.resources.ResourceLocation;
 import net.sodiumzh.nff.girls.data.NFFGirlsDataReaders;
 import net.sodiumzh.nff.girls.gaia.NFFGirlsGaia;
@@ -7,6 +6,7 @@ import net.sodiumzh.nff.girls.registry.NFFGirlsHealingItems;
 import net.sodiumzh.nfu.entity.MobApplicableItemTable;
 import net.sodiumzh.nfu.registry.NFURegistry;
 import net.sodiumzh.nfu.registry.NFURegistryEntryCollection;
+
 
 public class NFFGirlsGaiaHealingItems {
 

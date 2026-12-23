@@ -29,6 +29,8 @@ public class NFFGirlsGaia
         NFFGirlsGaiaHealingItems.COLLECTION.merge();
         NFFGirlsGaiaFriendingItems.COLLECTION.merge();
         NFFGirlsGaiaTamingProcesses.TAMING_PROCESSES.merge();
+        NFFGirlsGaiaAngerReasons.REG.merge();
+        NFFGirlsGaiaAngerRules.REG.merge();
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
     }

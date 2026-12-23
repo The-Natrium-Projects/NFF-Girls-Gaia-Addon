@@ -1,0 +1,31 @@
+{
+    "type": "minecraft:crafting_shaped",
+
+    "pattern":
+        [
+            "III",
+            "IEI",
+            " S "
+        ],
+
+    "key": {
+
+        "I": {
+            "tag": "forge:ingots/iron"
+        },
+
+        "E": {
+            "item": "hmag:evil_crystal"
+        },
+
+        "S": {
+            "item": "minecraft:stick"
+        }
+
+    },
+
+    "result": {
+        "item": "grimoireofgaia:metal_club",
+        "count": 1
+    }
+}

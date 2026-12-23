@@ -75,9 +75,17 @@ public class NFFGirlsGaiaTamingProcesses {
             .setAngerAndInterruptionRules(MobAngerRules.NO_ANGER.get()));
 
     public static final NFURegistry.Accessor<NFFTamingProcess> GAIA_CENTAUR = TAMING_PROCESSES.register(
-        "gaia_centaur", () -> new GaiaAquaticTamingProcess()
+        "gaia_centaur", () -> new GaiaCentaurFriendingProcess()
             .setItemGivingTableOverride(NFFGirlsGaiaFriendingItems.HUMANOID_A)
             .setItemGivingCooldownTicks(NFFGirlsTamingRules.COOLDOWN_SHORT)
             .setAngerAndInterruptionRules(NFFGirlsAngerRules.DEFAULT.get(), MobAngerRules.ATTACKER.get()));
+
+    public static final NFURegistry.Accessor<NFFTamingProcess> GAIA_MINOTAURUS = TAMING_PROCESSES.register(
+        "gaia_minotaurus", () -> new GaiaMinotaurusFriendingProcess(16)
+    );
+
+    public static final NFURegistry.Accessor<NFFTamingProcess> GAIA_ONI = TAMING_PROCESSES.register(
+        "gaia_oni", () -> new GaiaMinotaurusFriendingProcess(12)
+    );
 
 }

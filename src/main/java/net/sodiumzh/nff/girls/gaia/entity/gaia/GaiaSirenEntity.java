@@ -3,7 +3,6 @@ package net.sodiumzh.nff.girls.gaia.entity.gaia;
 import gaia.entity.Siren;
 import gaia.entity.goal.MobAttackGoal;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -28,16 +27,11 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.sodiumzh.nff.girls.entity.INFFGirlsBowShootingMob;
 import net.sodiumzh.nff.girls.entity.INFFGirlsTamed;
-import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsBowAttackGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsFollowOwnerGoal;
-import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsSkeletonMeleeAttackGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
 import net.sodiumzh.nff.girls.gaia.entity.IBlocksGaiaDynamicGoals;
-import net.sodiumzh.nff.girls.gaia.entity.IHasRareVariant;
 import net.sodiumzh.nff.girls.gaia.entity.ai.NFFGirlsGaiaBowAttackGoal;
 import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaBowShootingInventoryMenu;
-import net.sodiumzh.nff.girls.inventory.NFFGirlsSkeletonInventoryMenu;
-import net.sodiumzh.nff.girls.util.NFFGirlsEntityStatics;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFFleeSunGoal;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFMeleeAttackGoal;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFRestrictSunGoal;
@@ -46,14 +40,12 @@ import net.sodiumzh.nff.services.entity.ai.goal.preset.target.NFFHurtByTargetGoa
 import net.sodiumzh.nff.services.entity.taming.NFFTamingMapping;
 import net.sodiumzh.nff.services.inventory.NFFTamedInventoryMenu;
 import net.sodiumzh.nff.services.inventory.NFFTamedMobInventory;
-import net.sodiumzh.nff.services.inventory.NFFTamedMobInventoryWithEquipment;
 import net.sodiumzh.nff.services.inventory.NFFTamedMobInventoryWithHandItems;
-import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 import java.util.List;
 
-public class GaiaSirenEntity extends Siren implements INFFGirlsTamed, IBlocksGaiaDynamicGoals, IHasRareVariant, INFFGirlsBowShootingMob {
+public class GaiaSirenEntity extends Siren implements INFFGirlsTamed, IBlocksGaiaDynamicGoals, INFFGirlsBowShootingMob {
 
     private static final EntityDataAccessor<Integer> RARE_VARIANT =
         SynchedEntityData.defineId(GaiaSirenEntity.class, EntityDataSerializers.INT);
@@ -142,16 +134,8 @@ public class GaiaSirenEntity extends Siren implements INFFGirlsTamed, IBlocksGai
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag nbt) {
-        super.addAdditionalSaveData(nbt);
-        nbt.putInt("rareVariant", this.getRareVariantID());
-    }
-
-    @Override
     public void readAdditionalSaveData(CompoundTag nbt) {
         super.readAdditionalSaveData(nbt);
-        if (nbt.contains("rareVariant", Tag.TAG_ANY_NUMERIC))
-            this.setRareVariantID(nbt.getInt("rareVariant"));
         // Port equipment for 0.x.34 inventory change
         // TODO remove in 0.x.35
         this.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
@@ -161,25 +145,6 @@ public class GaiaSirenEntity extends Siren implements INFFGirlsTamed, IBlocksGai
         ItemStack bootsDefault = new ItemStack(Items.LEATHER_BOOTS);
         bootsDefault.enchant(Enchantments.DEPTH_STRIDER, 2);
         this.setItemSlot(EquipmentSlot.FEET, bootsDefault);
-    }
-
-    private static final IHasRareVariant.RareVariant VARIANT_LADINA =
-        new IHasRareVariant.RareVariant("ladina", 0.02d, "entity.nffgirlsgaia.variant.ladina");
-    private static final List<IHasRareVariant.RareVariant> RARE_VARIANTS = List.of(VARIANT_LADINA);
-
-    @Override
-    public int getRareVariantID() {
-        return this.entityData.get(RARE_VARIANT);
-    }
-
-    @Override
-    public void setRareVariantID(int id) {
-        this.entityData.set(RARE_VARIANT, id);
-    }
-
-    @Override
-    public @Nullable IHasRareVariant.RareVariant rareVariantByID(int id) {
-        return id >= 0 && id < RARE_VARIANTS.size() ? RARE_VARIANTS.get(id) : null;
     }
 
     @Override

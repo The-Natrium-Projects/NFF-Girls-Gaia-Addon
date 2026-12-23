@@ -45,6 +45,8 @@ public class NFFGirlsGaiaClientSetupEventHandlers
         event.registerEntityRenderer(NFFGirlsGaiaEntityTypes.GAIA_MANDRAGORA.get(), MandragoraRenderer::new);
         event.registerEntityRenderer(NFFGirlsGaiaEntityTypes.GAIA_CENTAUR.get(), CentaurRenderer::new);
         event.registerEntityRenderer(NFFGirlsGaiaEntityTypes.GAIA_SATYRESS.get(), SatyressRenderer::new);
+		event.registerEntityRenderer(NFFGirlsGaiaEntityTypes.GAIA_ONI.get(), OniRenderer::new);
+		event.registerEntityRenderer(NFFGirlsGaiaEntityTypes.GAIA_MINOTAURUS.get(), MinotaurusRenderer::new);
 	}
 
     @SubscribeEvent

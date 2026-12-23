@@ -125,7 +125,7 @@ public class GaiaYukiOnnaEntity extends YukiOnna implements INFFGirlsTamed, Rang
     @SubscribeEvent
     public static void preventDebuffInHotBiomes(MobEffectEvent.Applicable event) {
         if (event.getEntity() instanceof GaiaYukiOnnaEntity e
-            && INFFGirlsBauble.isEnvironmentImmunized(e)
+            && INFFGirlsBauble.isEnvironmentImmune(e)
             && event.getEffectInstance().getDuration() == 100
             && (event.getEffectInstance().getEffect().equals(MobEffects.MOVEMENT_SLOWDOWN) || event.getEffectInstance().getEffect().equals(MobEffects.WEAKNESS))
             && event.getEffectInstance().getAmplifier() == 0

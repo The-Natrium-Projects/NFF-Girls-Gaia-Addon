@@ -15,28 +15,30 @@ public class NFFGirlsGaiaBaubles
     @SubscribeEvent
     public static void baubleEquippableRegistration(RegisterBaubleEquippableMobsEvent event)
     {
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaDryadEntity.class, 0, 3);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaSprigganEntity.class, 0, 3);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaDullahanEntity.class, 2, 6);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaHarpyEntity.class, 0, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaBansheeEntity.class, 0, 3);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaSuccubusEntity.class, 2, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaMummyEntity.class, 2, 6);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaBeeEntity.class, 2, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaValkyrieEntity.class, 2, 6);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaYukiOnnaEntity.class, 2, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaCecaeliaEntity.class, 2, 6);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaMermaidEntity.class, 2, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaWerecatEntity.class, 2, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaWitchEntity.class, 2, 6);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaShamanEntity.class, 2, 6);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaEnderDragonGirlEntity.class, 0, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaSirenEntity.class, 2, 5);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaAntWorkerEntity.class, 2, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaArachneEntity.class, 2, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaSludgeGirlEntity.class, 0, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaMandragoraEntity.class, 0, 4);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaCentaurEntity.class, 2, 5);
-        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, GaiaSatyressEntity.class, 2, 6);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_DRYAD.get(), GaiaDryadEntity.class, 0, 3);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_SPRIGGAN.get(), GaiaSprigganEntity.class, 0, 3);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_DULLAHAN.get(), GaiaDullahanEntity.class, 2, 6);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_HARPY.get(), GaiaHarpyEntity.class, 0, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_BANSHEE.get(), GaiaBansheeEntity.class, 0, 3);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_SUCCUBUS.get(), GaiaSuccubusEntity.class, 2, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_MUMMY.get(), GaiaMummyEntity.class, 2, 6);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_BEE.get(), GaiaBeeEntity.class, 2, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_VALKYRIE.get(), GaiaValkyrieEntity.class, 2, 6);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_YUKI_ONNA.get(), GaiaYukiOnnaEntity.class, 2, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_CECAELIA.get(), GaiaCecaeliaEntity.class, 2, 6);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_MERMAID.get(), GaiaMermaidEntity.class, 2, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_WERECAT.get(), GaiaWerecatEntity.class, 2, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_WITCH.get(), GaiaWitchEntity.class, 2, 6);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_SHAMAN.get(), GaiaShamanEntity.class, 2, 6);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_ENDER_DRAGON_GIRL.get(), GaiaEnderDragonGirlEntity.class, 0, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_SIREN.get(), GaiaSirenEntity.class, 2, 5);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_ANT_WORKER.get(), GaiaAntWorkerEntity.class, 2, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_ARACHNE.get(), GaiaArachneEntity.class, 2, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_SLUDGE_GIRL.get(), GaiaSludgeGirlEntity.class, 0, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_MANDRAGORA.get(), GaiaMandragoraEntity.class, 0, 4);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_CENTAUR.get(), GaiaCentaurEntity.class, 2, 5);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_SATYRESS.get(), GaiaSatyressEntity.class, 2, 6);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_ONI.get(), GaiaOniEntity.class, 2, 6);
+        NFFGirlsBaubles.registerWithContinuousSlotSequence(event, NFFGirlsGaiaEntityTypes.GAIA_MINOTAURUS.get(), GaiaMinotaurusEntity.class, 2, 4);
     }
 }
