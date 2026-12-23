@@ -16,6 +16,7 @@ import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
 import net.sodiumzh.nff.girls.gaia.entity.IBlocksGaiaDynamicGoals;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaAiGoalGroups;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsFourBaublesInventoryMenu;
+import net.sodiumzh.nff.girls.inventory.NFFGirlsSixBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsThreeBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.sound.NFFGirlsSoundPresets;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFMeleeAttackGoal;
@@ -53,12 +54,12 @@ public class GaiaDryadEntity extends Dryad implements INFFGirlsTamed, IBlocksGai
 
 	@Override
 	public NFFTamedMobInventory createAdditionalInventory() {
-		return new NFFTamedMobInventory(4, this);
+		return new NFFTamedMobInventory(6, this);
 	}
 
 	@Override
 	public NFFTamedInventoryMenu makeMenu(int containerId, Inventory playerInventory, Container container) {
-		return new NFFGirlsFourBaublesInventoryMenu(containerId, playerInventory, container, this);
+		return new NFFGirlsSixBaublesInventoryMenu(containerId, playerInventory, container, this);
 	}
 
 	/* Save and Load */

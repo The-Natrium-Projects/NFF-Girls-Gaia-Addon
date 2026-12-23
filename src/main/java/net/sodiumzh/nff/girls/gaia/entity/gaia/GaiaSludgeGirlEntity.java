@@ -39,12 +39,12 @@ public class GaiaSludgeGirlEntity extends SludgeGirl implements INFFGirlsTamed {
 
     @Override
     public @Nullable NFFTamedMobInventory createAdditionalInventory() {
-        return new NFFTamedMobInventory(4, this);
+        return new NFFTamedMobInventory(6, this);
     }
 
     @Override
     public @Nullable NFFTamedInventoryMenu makeMenu(int i, Inventory inventory, Container container) {
-        return new NFFGirlsFourBaublesInventoryMenu(i, inventory, container, this);
+        return new NFFGirlsSixBaublesInventoryMenu(i, inventory, container, this);
     }
 
     @Override

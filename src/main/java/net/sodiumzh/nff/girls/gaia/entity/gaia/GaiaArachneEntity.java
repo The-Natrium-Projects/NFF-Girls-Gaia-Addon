@@ -34,6 +34,7 @@ import net.sodiumzh.nff.girls.gaia.entity.IBlocksGaiaDynamicGoals;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaEffects;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaProjectileProviders;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaTags;
+import net.sodiumzh.nff.girls.inventory.NFFGirlsHandItemsFourBaublesDefaultInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsHandItemsTwoBaublesInventoryMenu;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFMeleeAttackGoal;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFWaterAvoidingRandomStrollGoal;
@@ -130,13 +131,13 @@ public class GaiaArachneEntity extends Arachne implements INFFGirlsTamed, IBlock
 
     @Override
     public NFFTamedMobInventory createAdditionalInventory() {
-        return new NFFTamedMobInventoryWithHandItems(4);
+        return new NFFTamedMobInventoryWithHandItems(6);
     }
 
     @Nullable
     @Override
     public NFFTamedInventoryMenu makeMenu(int i, Inventory inventory, Container container) {
-        return new NFFGirlsHandItemsTwoBaublesInventoryMenu(i, inventory, container, this);
+        return new NFFGirlsHandItemsFourBaublesDefaultInventoryMenu(i, inventory, container, this);
     }
 
     @Override

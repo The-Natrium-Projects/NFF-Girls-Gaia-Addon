@@ -19,6 +19,8 @@ import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
 import net.sodiumzh.nff.girls.gaia.entity.INFFGirlsGaiaChargeAttackingMob;
 import net.sodiumzh.nff.girls.gaia.entity.ai.NFFGirlsGaiaFlyingChargeAttackGoal;
 import net.sodiumzh.nff.girls.gaia.entity.ai.VexLikeMoveControl;
+import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaFiveBaublesInventoryMenu;
+import net.sodiumzh.nff.girls.inventory.NFFGirlsSixBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsThreeBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.sound.NFFGirlsSoundPresets;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFFlyingLandGoal;
@@ -74,12 +76,12 @@ public class GaiaBansheeEntity extends Banshee implements INFFGirlsTamedSunSensi
 
     @Override
     public NFFTamedMobInventory createAdditionalInventory() {
-        return new NFFTamedMobInventory(3, this);
+        return new NFFTamedMobInventory(5, this);
     }
 
     @Override
     public NFFTamedInventoryMenu makeMenu(int containerId, Inventory playerInventory, Container container) {
-        return new NFFGirlsThreeBaublesInventoryMenu(containerId, playerInventory, container, this);
+        return new NFFGirlsGaiaFiveBaublesInventoryMenu(containerId, playerInventory, container, this);
     }
 
     @Override
