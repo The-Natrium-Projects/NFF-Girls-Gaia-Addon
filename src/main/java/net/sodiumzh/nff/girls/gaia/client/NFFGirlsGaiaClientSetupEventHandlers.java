@@ -4,6 +4,7 @@ import gaia.client.renderer.*;
 import gaia.entity.SludgeGirl;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.sodiumzh.nff.girls.gaia.NFFGirlsGaia;
@@ -13,6 +14,7 @@ import net.sodiumzh.nff.girls.gaia.client.gui.NFFGirlsGaiaHandItemsThreeBaublesG
 import net.sodiumzh.nff.girls.gaia.client.renderer.NFFGirlsGaiaSirenRenderer;
 import net.sodiumzh.nff.girls.gaia.client.renderer.NFFGirlsGaiaSuccubusRenderer;
 import net.sodiumzh.nff.girls.gaia.client.renderer.NFFGirlsGaiaWerecatRenderer;
+import net.sodiumzh.nff.girls.gaia.inventory.HandItems4To3BaublesShrinkingInventoryMenu;
 import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaBowShootingInventoryMenu;
 import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaFiveBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.gaia.inventory.NFFGirlsGaiaHandItemsThreeBaublesInventoryMenu;
@@ -51,6 +53,7 @@ public class NFFGirlsGaiaClientSetupEventHandlers
         event.registerEntityRenderer(NFFGirlsGaiaEntityTypes.GAIA_SATYRESS.get(), SatyressRenderer::new);
 		event.registerEntityRenderer(NFFGirlsGaiaEntityTypes.GAIA_ONI.get(), OniRenderer::new);
 		event.registerEntityRenderer(NFFGirlsGaiaEntityTypes.GAIA_MINOTAURUS.get(), MinotaurusRenderer::new);
+		event.registerEntityRenderer(NFFGirlsGaiaEntityTypes.GAIA_MATANGO.get(), MatangoRenderer::new);
 	}
 
     @SubscribeEvent
@@ -58,6 +61,7 @@ public class NFFGirlsGaiaClientSetupEventHandlers
         event.registerDefault(NFFGirlsGaiaBowShootingInventoryMenu.class, NFFGirlsGaiaBowShootingGUI::new);
         event.registerDefault(NFFGirlsGaiaFiveBaublesInventoryMenu.class, NFFGirlsGaiaFiveBaublesGUI::new);
         event.registerDefault(NFFGirlsGaiaHandItemsThreeBaublesInventoryMenu.class, NFFGirlsGaiaHandItemsThreeBaublesGUI::new);
+		event.registerDefault(HandItems4To3BaublesShrinkingInventoryMenu.class, NFFGirlsGaiaHandItemsThreeBaublesGUI::new);
     }
 
 }

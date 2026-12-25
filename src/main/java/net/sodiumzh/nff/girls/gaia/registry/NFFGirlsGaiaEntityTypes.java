@@ -103,6 +103,9 @@ public class NFFGirlsGaiaEntityTypes extends NFFGirlsEntityTypes
 	public static final RegistryObject<EntityType<GaiaMinotaurusEntity>> GAIA_MINOTAURUS =
 		registerBM("gaia_minotaurus", GaiaMinotaurusEntity::new);
 
+	public static final RegistryObject<EntityType<GaiaMatangoEntity>> GAIA_MATANGO =
+		registerBM("gaia_matango", GaiaMatangoEntity::new);
+
     // Technical entities
 
 	// Register utilities

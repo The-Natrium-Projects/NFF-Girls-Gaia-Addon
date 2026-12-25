@@ -15,6 +15,7 @@ import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
 import net.sodiumzh.nff.girls.gaia.entity.IBlocksGaiaDynamicGoals;
 import net.sodiumzh.nff.girls.gaia.entity.IPotionThrower;
 import net.sodiumzh.nff.girls.gaia.entity.ai.PotionThrowerGoals;
+import net.sodiumzh.nff.girls.gaia.inventory.HandItems4To3BaublesShrinkingInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsHandItemsFourBaublesDefaultInventoryMenu;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFMeleeAttackGoal;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFWaterAvoidingRandomStrollGoal;
@@ -67,15 +68,17 @@ public class GaiaShamanEntity extends Shaman implements IPotionThrower, IBlocksG
         return List.of(RangedAttackGoal.class, MobAttackGoal.class, NearestAttackableTargetGoal.class);
     }
 
+    // TODO Set size to 5 in 0.x.38
     @Override
     public NFFTamedMobInventory createAdditionalInventory() {
         return new NFFTamedMobInventoryWithHandItems(6, this);
     }
 
+    // TODO Use normal 3-bauble inventory in 0.x.38
     @Nullable
     @Override
     public NFFTamedInventoryMenu makeMenu(int i, Inventory inventory, Container container) {
-        return new NFFGirlsHandItemsFourBaublesDefaultInventoryMenu(i, inventory, container, this);
+        return new HandItems4To3BaublesShrinkingInventoryMenu(i, inventory, container, this);
     }
 
     // Disable this method to block gaia animation change. Use setAnimationStateOverride() instead.

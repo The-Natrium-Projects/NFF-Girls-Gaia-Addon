@@ -28,6 +28,7 @@ import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsFollowOwnerGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.NFFGirlsRangedAttackGoal;
 import net.sodiumzh.nff.girls.entity.ai.goal.target.*;
 import net.sodiumzh.nff.girls.gaia.entity.IBlocksGaiaDynamicGoals;
+import net.sodiumzh.nff.girls.gaia.inventory.HandItems4To3BaublesShrinkingInventoryMenu;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaProjectileProviders;
 import net.sodiumzh.nff.girls.gaia.registry.NFFGirlsGaiaTags;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsHandItemsFourBaublesDefaultInventoryMenu;
@@ -123,15 +124,17 @@ public class GaiaValkyrieEntity extends Valkyrie implements INFFGirlsTamed, Rang
         targetSelector.addGoal(9, new NFFGirlsAttackingStrategyTargetGoal(this));
     }
 
+    // TODO Set size to 5 in 0.x.36
     @Override
     public NFFTamedMobInventory createAdditionalInventory() {
         return new NFFTamedMobInventoryWithHandItems(6);
     }
 
+    // TODO Use normal 3-bauble inventory in 0.x.36
     @Nullable
     @Override
     public NFFTamedInventoryMenu makeMenu(int i, Inventory inventory, Container container) {
-        return new NFFGirlsHandItemsFourBaublesDefaultInventoryMenu(i, inventory, container, this);
+        return new HandItems4To3BaublesShrinkingInventoryMenu(i, inventory, container, this);
     }
 
     @Override
