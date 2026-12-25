@@ -5,6 +5,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Container;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -31,6 +32,7 @@ import net.sodiumzh.nff.girls.inventory.NFFGirlsFourBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsHandItemsTwoBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsSixBaublesInventoryMenu;
 import net.sodiumzh.nff.girls.inventory.NFFGirlsThreeBaublesInventoryMenu;
+import net.sodiumzh.nff.girls.item.bauble.INFFGirlsBauble;
 import net.sodiumzh.nff.girls.sound.NFFGirlsSoundPresets;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.NFFWaterAvoidingRandomStrollGoal;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.target.NFFHurtByTargetGoal;
@@ -39,14 +41,19 @@ import net.sodiumzh.nff.services.entity.taming.NFFTamingMapping;
 import net.sodiumzh.nff.services.inventory.NFFTamedInventoryMenu;
 import net.sodiumzh.nff.services.inventory.NFFTamedMobInventory;
 import net.sodiumzh.nff.services.inventory.NFFTamedMobInventoryWithHandItems;
+import net.sodiumzh.nfu.reflection.CachedFieldSearchers;
 import net.sodiumzh.nfu.util.NFUReflectionStatics;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Nonnull;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
 
 public class GaiaEnderDragonGirlEntity extends EnderDragonGirl implements INFFGirlsTamed {
+
+    private static final Field SUPER_TARGET_CHANGE_TIME =
+        CachedFieldSearchers.findDeclaredField(EnderDragonGirl.class, "targetChangeTime").orElseThrow();
 
     public GaiaEnderDragonGirlEntity(EntityType<? extends GaiaEnderDragonGirlEntity> entityType, Level level) {
         super(entityType, level);
@@ -82,6 +89,12 @@ public class GaiaEnderDragonGirlEntity extends EnderDragonGirl implements INFFGi
         return new NFFGirlsGaiaFiveBaublesInventoryMenu(i, inventory, container, this);
     }
 
+    public void aiStep() {
+        super.aiStep();
+        // Block super targetChangeTime to prevent teleport
+        NFUReflectionStatics.setValue(SUPER_TARGET_CHANGE_TIME, this, this.tickCount + 1000);
+    }
+
     @Override
     protected SoundEvent getAmbientSound()
     {
@@ -104,36 +117,26 @@ public class GaiaEnderDragonGirlEntity extends EnderDragonGirl implements INFFGi
         NFUReflectionStatics.findMethodIfDeclared(EnderDragonGirl.class, "hurtWithCleanWater",
             DamageSource.class, ThrownPotion.class, float.class).orElseThrow();
 
-    public boolean hurt(DamageSource source, float damage) {
-        float input = this.getBaseDamage(source, damage);
-        if (this.isInvulnerableTo(source)) {
-            return false;
-        } else if (source.isIndirect()) {
-            Entity entity = source.getDirectEntity();
-            boolean flag1;
-            if (entity instanceof ThrownPotion) {
-                flag1 = this.hurtWithCleanWater(source, (ThrownPotion)entity, input);
-            } else {
-                flag1 = false;
-            }
-            if (flag1) {
-                for (int i = 0; i < 64; ++i) {
-                    if (this.teleportRandomly()) {
-                        return true;
-                    }
-                }
-            }
-
-            return flag1;
-        } else {
-            return super.hurt(source, damage);
-        }
+    public boolean isSensitiveToWater() {
+        return !INFFGirlsBauble.isEnvironmentImmune(this);
     }
 
-    protected boolean hurtWithCleanWater(DamageSource damageSource, ThrownPotion thrownPotion, float damage) {
-        if (this.isSensitiveToWater())
-            return NFUReflectionStatics.invokeMethod(SUPER_HURT_WITH_CLEAN_WATER, this, damageSource, thrownPotion, damage).castTo(Boolean.class);
-        else return false;
+    public boolean isInvulnerableTo(DamageSource source) {
+        if (source.isIndirect()
+            && source.getDirectEntity() instanceof ThrownPotion thrownPotion
+            && PotionUtils.getPotion(thrownPotion.getItem()) == Potions.WATER
+            && !this.isSensitiveToWater())
+        {
+            return true;
+        }
+        else if (this.isInWaterOrRain()
+            && source.is(DamageTypes.DROWN)
+            && !this.isSensitiveToWater()
+            && NFUReflectionStatics.isRunningInMethod(EnderDragonGirl.class, "m_8024_"))
+        {
+            return true;
+        }
+        else return super.isInvulnerableTo(source);
     }
 
 }

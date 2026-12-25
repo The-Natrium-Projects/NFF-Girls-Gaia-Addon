@@ -279,6 +279,17 @@ public class NFFGirlsGaiaEntityAttributes extends NFFGirlsEntityAttributes
 			.add(Attributes.ARMOR, 8.0d)
 			.add(Attributes.ATTACK_KNOCKBACK, 0.25d)
 			.add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 1.0d));
+
+	public static final NFURegistry.Accessor<EntityAttributeProvider> GAIA_MATANGO = ENTITY_ATTRIBUTE_PROVIDERS.register(
+		"gaia_matango", () -> EntityAttributeProvider.from(NFFGirlsEntityAttributeProviders.NFFGIRLS_DEFAULT_ATTRIBUTES.get())
+			.add(Attributes.MAX_HEALTH, (double)40.0F)
+			.add(Attributes.FOLLOW_RANGE, (double)40.0F)
+			.add(Attributes.MOVEMENT_SPEED, (double)0.25F)
+			.add(Attributes.ATTACK_DAMAGE, (double)4.0F)
+			.add(Attributes.ARMOR, (double)4.0F)
+			.add(Attributes.ATTACK_KNOCKBACK, 0.3)
+			.add(ForgeMod.STEP_HEIGHT_ADDITION.get(), (double)1.0F));
+
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(NFFGirlsGaiaEntityTypes.GAIA_DRYAD.get(), NFFGirlsGaiaEntityAttributes.GAIA_DRYAD.get().get().build());
@@ -306,6 +317,7 @@ public class NFFGirlsGaiaEntityAttributes extends NFFGirlsEntityAttributes
         event.put(NFFGirlsGaiaEntityTypes.GAIA_SATYRESS.get(), NFFGirlsGaiaEntityAttributes.GAIA_SATYRESS.get().get().build());
 		event.put(NFFGirlsGaiaEntityTypes.GAIA_ONI.get(), NFFGirlsGaiaEntityAttributes.GAIA_ONI.get().get().build());
 		event.put(NFFGirlsGaiaEntityTypes.GAIA_MINOTAURUS.get(), NFFGirlsGaiaEntityAttributes.GAIA_MINOTAURUS.get().get().build());
-    }
+		event.put(NFFGirlsGaiaEntityTypes.GAIA_MATANGO.get(), NFFGirlsGaiaEntityAttributes.GAIA_MATANGO.get().get().build());
+	}
 
 }

@@ -19,7 +19,7 @@ public class NFFGirlsGaiaHandItemsThreeBaublesGUI extends NFFGirlsGUIPreset0
 		super.renderBg(graphics, pPartialTick, pMouseX, pMouseY);
 		this.addMainScreen(graphics);
         this.addSlotBg(graphics, 0, rightRowPos().slotBelow(2).addY(12), 1, 1);
-        this.addSlotBg(graphics, 1, rightRowPos().slotBelow(1).addY(20), 1, 0);
+        this.addSlotBg(graphics, 1, rightRowPos().slotBelow(1).addY(8), 1, 0);
 		this.addBaubleSlotBg(graphics, 2, leftRowPos().addY(4));
 		this.addBaubleSlotBg(graphics, 3, leftRowPos().slotBelow(1).addY(8));
 		this.addBaubleSlotBg(graphics, 4, leftRowPos().slotBelow(2).addY(12));
