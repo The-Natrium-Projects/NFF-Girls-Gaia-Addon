@@ -123,5 +123,11 @@ public class NFFGirlsGaiaTamingMappings
 			new ResourceLocation(NFFGirlsGaia.MOD_ID, "gaia_minotaurus"),
 			NFFGirlsGaiaTamingProcesses.GAIA_MINOTAURUS
 		);
+        event.register(
+            new ResourceLocation(GrimoireOfGaia.MOD_ID, "matango"),
+            new ResourceLocation(NFFGirlsGaia.MOD_ID, "gaia_matango"),
+            NFFGirlsGaiaTamingProcesses.GAIA_MATANGO
+        );
+
 	}
 }

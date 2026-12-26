@@ -40,6 +40,7 @@ public class NFFGirlsGaiaHealingItemMappings {
             NFFGirlsHealingItemMappings.getTable().put(NFFGirlsGaiaEntityTypes.GAIA_SATYRESS.get(), NFFGirlsHealingItems.GENERAL_HUMANOID_0);
             NFFGirlsHealingItemMappings.getTable().put(NFFGirlsGaiaEntityTypes.GAIA_ONI.get(), NFFGirlsHealingItems.GENERAL_HUMANOID_0);
             NFFGirlsHealingItemMappings.getTable().put(NFFGirlsGaiaEntityTypes.GAIA_MINOTAURUS.get(), NFFGirlsHealingItems.GENERAL_HUMANOID_0);
+            NFFGirlsHealingItemMappings.getTable().put(NFFGirlsGaiaEntityTypes.GAIA_MATANGO.get(), NFFGirlsGaiaHealingItems.MUSHROOM);
         });
     }
 

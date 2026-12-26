@@ -1,0 +1,14 @@
+[
+  {
+    "tag": "forge:mushrooms",
+    "amount": [5]
+  },
+  {
+    "item": "minecraft:nether_wart",
+    "amount": [10]
+  },
+  {
+    "item": "minecraft:golden_apple",
+    "amount_getter": "nffgirls:mob_max_health"
+  }
+]

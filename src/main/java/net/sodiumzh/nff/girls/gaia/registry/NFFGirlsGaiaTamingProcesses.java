@@ -88,4 +88,11 @@ public class NFFGirlsGaiaTamingProcesses {
         "gaia_oni", () -> new GaiaMinotaurusFriendingProcess(12)
     );
 
+    public static final NFURegistry.Accessor<NFFTamingProcess> GAIA_MATANGO = TAMING_PROCESSES.register(
+        "gaia_matango", () -> new GaiaMatangoFriendingProcess()
+            .setItemGivingTableOverride(NFFGirlsGaiaFriendingItems.MUSHROOM)
+            .setItemGivingCooldownTicks(NFFGirlsTamingRules.COOLDOWN_SHORT)
+            .setAngerAndInterruptionRules(NFFGirlsAngerRules.DEFAULT.get(), MobAngerRules.ATTACKER.get())
+    );
+
 }

@@ -23,5 +23,8 @@ public class NFFGirlsGaiaHealingItems {
             .readData(new ResourceLocation(NFFGirlsGaia.MOD_ID, "healing/arthropod.json"), NFFGirlsDataReaders::readMobApplicableItemTable)
             .build());
 
-
+    public static NFURegistry.Accessor<MobApplicableItemTable> MUSHROOM =
+        COLLECTION.register("mushroom", () -> MobApplicableItemTable.builder()
+            .readData(new ResourceLocation(NFFGirlsGaia.MOD_ID, "healing/mushroom.json"), NFFGirlsDataReaders::readMobApplicableItemTable)
+            .build());
 }
